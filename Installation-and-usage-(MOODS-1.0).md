@@ -8,11 +8,11 @@ Download `MOODS_1.0.2.tar.gz` from the MOODS main page (http://www.cs.helsinki.f
 
     tar -xvzf MOODS_1.0.2.tar.gz
 
-Under the MOODS directory, the C++ algorithm implementation library is under src directory, Perl and Python interfaces under their respective directories, and examples directory contains example scripts.
+Under the MOODS directory, the C++ algorithm implementation library is under `src/` directory, Perl and Python interfaces under their respective directories, and `examples/` directory contains example scripts.
 
 You need to compile the C++ library before installing the Perl and Python interfaces:
 
-    cd src
+    cd src/
     make
 
 You can link your own C++ programs with this library; all the necessary declarations are in the header file `pssm_algorithms.hpp`. There is also a command line tool for basic tasks (see `src/find_pssm_dna_readme.txt`).
