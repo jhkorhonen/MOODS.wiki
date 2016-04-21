@@ -13,7 +13,7 @@ If you just want to use the MOODS basic functionality without installing the pac
 
     python setup.py build_ext --inplace
 
-This builds the MOODS extensions and puts everything necessary under the `MOODS/` directory. However, this does not install MOODS to Python library path (see below), so Python will not find the library unless `MOODS/` directory is contained in the current directory or you explicitly tell Python where to look for modules.
+This builds the MOODS extensions and puts everything necessary under the `MOODS/` directory. However, this does not install MOODS to Python library path (see below), so Python will not find the library unless `MOODS/` directory is in the script path or you explicitly add it to `sys.path`.
 
 You can test the functionality by running the `moods_dna.py` script with the example data:
 
@@ -23,7 +23,7 @@ You can test the functionality by running the `moods_dna.py` script with the exa
 
 ### Option 2: Install the Python module
 
-For large-scale usage, you'll possibly want to install MOODS properly. To install MOODS locally to your own home directory, run:
+For large-scale usage, you'll possibly want to install MOODS to Python library path. To install MOODS locally to your own home directory, run:
 
     python setup.py install --user
 
