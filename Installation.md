@@ -30,3 +30,8 @@ For large-scale usage, you'll possibly want to install MOODS to Python library p
 For global install, assuming you have sudo rights, use:
 
     sudo python setup.py install
+
+Again, test the install by running the `moods_dna.py` script:
+
+    python moods_dna.py -m example-data/matrices/*.{pfm,adm} -s example-data/seq/chr1-5k-55k.fa -p 0.0001
+    python moods_dna.py --help
