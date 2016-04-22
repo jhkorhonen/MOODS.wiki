@@ -1,6 +1,9 @@
 
 This document explains the basics of using MOODS in your own workflows. It covers both the MOODS command-line utility `moods_dna.py` and using the MOODS Python library.
 
+ * [Getting started with the command-line tool](https://github.com/jhkorhonen/MOODS/wiki/Getting-Started#getting-started-with-the-command-line-tool)
+ * [Getting started with Python libraries](https://github.com/jhkorhonen/MOODS/wiki/Getting-Started#getting-started-with-python-libraries)
+
 (_The documentation is still somewhat sparse at the moment, but it will be continuously expanded as the various paper deadlines permit._)
 
 ## Getting started with the command-line tool
@@ -75,4 +78,3 @@ The output can be interpreted as `.csv`. The separator can be changed with `--se
 ## Getting started with Python libraries
 
 The example scripts (`scripts/ex-*.py`) provided with the MOODS package show how to use and combine the various MOODS functions. This sections explains some of the basic functions in more detail.
-
