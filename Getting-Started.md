@@ -70,9 +70,6 @@ The comma-separated fields are:
  6. Hit site in the original sequence (note that if the match is -, then the match is versus the reverse complement of this).
  7. Hit sequence with SNPs applied, i.e. shows how the ambiguity codes are resolved to get this score (there can be multiple hits at the same position with different "real" hit sequences).
 
- 
-
- 
-
+The output can be interpreted as `.csv`. The separator can be changed with `--sep` parameter. 
 
 ## Getting started with Python libraries
