@@ -13,9 +13,12 @@ If you just want to use the MOODS basic functionality without installing the pac
 
     python setup.py build_ext --inplace
 
-This builds the MOODS extensions and puts everything necessary under the `MOODS/` directory. However, this does not install MOODS to Python library path (see below), so Python will not find the library unless `MOODS/` directory is in the script path or you explicitly add it to `sys.path`.
+This builds the MOODS extensions and puts everything necessary under the `MOODS/` directory. However, this does not install MOODS to Python library path (see below), so Python will not find the library unless `MOODS/` directory is in the script path or you explicitly add it to `sys.path`. To use the example scripts under `scripts/` directory, for instance, you can symlink the library there:
 
-You can test the functionality by running the `moods_dna.py` script with the example data:
+    cd scripts/
+    ln -s ../MOODS/    
+ 
+You can then test the functionality by running the `moods_dna.py` script with the example data:
 
     python moods_dna.py -m example-data/matrices/*.{pfm,adm} -s example-data/seq/chr1-5k-55k.fa -p 0.0001
     python moods_dna.py --help
@@ -27,11 +30,14 @@ For large-scale usage, you'll possibly want to install MOODS to Python library p
 
     python setup.py install --user
 
+If you use virtualenv, then you can omit `--user` as usual.
+
 For global install, assuming you have sudo rights, use:
 
     sudo python setup.py install
 
 Again, test the install by running the `moods_dna.py` script:
 
+    cd scripts/
     python moods_dna.py -m example-data/matrices/*.{pfm,adm} -s example-data/seq/chr1-5k-55k.fa -p 0.0001
     python moods_dna.py --help
