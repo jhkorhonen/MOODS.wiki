@@ -1,1 +1,49 @@
--- Placeholder --
+
+This document explains the basics of using MOODS in your own workflows. It covers both the MOODS command-line utility `moods_dna.py` and using the MOODS Python library.
+
+(_The documentation is still somewhat sparse at the moment, but it will be continuously expanded as the various paper deadlines permit._)
+
+## Getting started with the command-line tool
+
+MOODS 1.9.1 introduced a Python command-line script `moods_dna.py` for standalone PWM analysis using the MOODS algorithms. This section explains the basics of using `moods_dna.py`.
+
+### Input formats
+
+**Matrices.** The matrices are expected in the JASPAR `.pfm` format or the `.adm` format for first-order models. A JASPAR `.pfm` file consist of four rows, specifying the counts or frequencies for nucleotides A, C, G and T, respectively:
+
+     0  3 79 40 66 48 65 11 65  0
+    94 75  4  3  1  2  5  2  3  3
+     1  0  3  4  1  0  5  3 28 88
+     2 19 11 50 29 47 22 81  1  6
+
+A `.adm` should similarly give counts or frequencies for the 16 possible combinations of nucleotides (16 rows with _m_-1 columns), along with the 0-order counts (4 rows with _m_ columns). Annotations at the end of the rows are optional and will be ignored:
+
+    0.806   0.815   0.249   0.169   0.088   0.312   0.289   ADM_DI  AA
+    0.018   0.018   0.021   0.192   0.138   0.156   0.157   ADM_DI  AC
+    0.016   0.028   0.151   0.578   0.692   0.062   0.325   ADM_DI  AG
+    0.16    0.139   0.578   0.061   0.082   0.469   0.229   ADM_DI  AT
+    0.261   0.228   0.216   0.243   0.033   0.345   0.002   ADM_DI  CA
+    0.388   0.383   0.319   0.38    0.117   0.379   0.001   ADM_DI  CC
+    0.129   0.137   0.147   0.156   0.814   0       0.997   ADM_DI  CG
+    0.221   0.251   0.318   0.22    0.037   0.276   0.001   ADM_DI  CT
+    0.27    0.283   0.112   0.078   0       0.001   0.275   ADM_DI  GA
+    0.158   0.151   0.079   0.375   0       0.997   0       ADM_DI  GC
+    0.314   0.218   0.553   0.324   0.999   0.001   0.525   ADM_DI  GG
+    0.257   0.348   0.256   0.223   0.001   0.002   0.2     ADM_DI  GT
+    0.039   0.04    0.032   0.004   0.034   0.203   0.189   ADM_DI  TA
+    0.01    0.009   0.009   0.004   0.035   0.304   0.117   ADM_DI  TC
+    0.01    0.036   0.026   0.98    0.881   0.089   0.514   ADM_DI  TG
+    0.941   0.915   0.934   0.012   0.05    0.405   0.18    ADM_DI  TT
+    0.349   0.319   0.298   0.098   0.01    0.002   0.003   0.004   ADM_MONO_A
+    0.026   0.027   0.025   0.014   0.034   0.001   0.993   0.001   ADM_MONO_C
+    0.029   0.024   0.041   0.077   0.933   0.995   0.001   0.993   ADM_MONO_G
+    0.596   0.63    0.636   0.811   0.023   0.002   0.003   0.002   ADM_MONO_T
+
+The MOODS standard expectation is that the given matrices are count or frequency matrices and they should be converted to PWMs (i.e. log-likelihood ratios), but it is also possible to input matrices already in PWM format (see below).
+
+**Sequences.** The sequences can be given either as plain text files, or as fasta files possibly containing multiple sequences. Newlines and leading and trailing whitespace will be ignored, but other characters not encoding nucleotides will be treated as non-matchable positions (i.e., they should not appear outside fasta headers). IUPAC nucleotide ambiguity codes (`WSMKRYBDHV`) will be treated as coding SNPs, and MOODS will match the matrices versus all possible combinations.
+
+### Basic usage
+
+
+## Getting started with Python libraries
