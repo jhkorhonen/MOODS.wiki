@@ -45,5 +45,34 @@ The MOODS standard expectation is that the given matrices are count or frequency
 
 ### Basic usage
 
+The basic usage pattern of `moods_dna.py` is the following:
+
+    python moods_dna.py -m example-data/matrices/*.{pfm,adm} -s example-data/seq/chr1-5k-55k.fa -p 0.0001
+
+Here, `-m` specifies the count/frequency matrix files, `-s` specifies the sequence files and `-p` gives the _p_-value threshold for reporting matches. For matrix files already in PWM format, use `-S` instead of `-m`.
+
+Refer to `python moods_dna.py -h` for full list of options. However, one specific option you should be aware of is `--batch`. In case you have lots of short input sequences (either in separate files or in a single fasta file), using `--batch` will significantly speed up things, as preprocessing will only be done once, but _p_-value based threshold computation will then only be done once, which may cause variance in the number of hits produced between different sequences.
+
+
+### Output format
+
+The output from `moods_dna.py` consists of lines looking like this:
+
+    seq_1,MA0001.pfm,13329,+,5.23551915867,CCATAATTGC,
+    seq_1,MA0001.pfm,15494,+,9.69547780506,CCATWTATAG,ccatTtatag
+
+The comma-separated fields are:
+ 1. Sequence name (either file name or fasta header).
+ 2. Matrix file name.
+ 3. Hit position (first position of sequence is position 0).
+ 4. Indicates whether the match is versus the input strand (+) or the reverse complement (-).
+ 5. Match score.
+ 6. Hit site in the original sequence (note that if the match is -, then the match is versus the reverse complement of this).
+ 7. Hit sequence with SNPs applied, i.e. shows how the ambiguity codes are resolved to get this score (there can be multiple hits at the same position with different "real" hit sequences).
+
+ 
+
+ 
+
 
 ## Getting started with Python libraries
