@@ -133,3 +133,35 @@ for header, seq in iter_fasta(filename):
     print header, len(seq)
     
 ```
+
+### Preprocessing data
+
+(_Under construction_)
+
+```python
+pvalue = 0.0001
+matrices = [MOODS.parsers.pfm_to_log_odds(f, bg, pseudocount) for f in filenames]
+thresholds = [MOODS.tools.threshold_from_p(m, bg, pvalue) for m in matrices]
+```
+
+### Scanning
+
+(_Under construction_)
+
+```python
+results = MOODS.scan.scan_dna(seq, matrices, bg, thresholds, 7)
+
+for rs in results:
+    for r in rs:
+        print r.pos, r.score
+```
+
+```python
+scanner = MOODS.scan.Scanner(7)
+scanner.set_motifs(matrices, bg, thresholds, )
+results = scanner.scan_dna(seq)
+
+for rs in results:
+    for r in rs:
+        print r.pos, r.score
+```
