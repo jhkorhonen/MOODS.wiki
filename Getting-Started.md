@@ -79,4 +79,57 @@ The output can be interpreted as `.csv`. The separator can be changed with `--se
 
 The example scripts (`scripts/ex-*.py`) provided with the MOODS package show how to use and combine the various MOODS functions. This sections explains some of the basic functions in more detail.
 
-(_Under construction..._)
+In general, you'll probably want to start by importing all the MOODS submodules (make sure that the `MOODS/` directory is in `sys.path`):
+
+```python
+import MOODS.parsers
+import MOODS.tools
+import MOODS.scan
+```
+
+### Reading input files
+
+**Matrices.** The `MOODS.parsers` module offers basic facilities for reading matrices from `.pfm` and `.adm` files, as discussed above. For count or frequency matrices, you can automatically convert them to PWMs:
+
+```python
+bg = MOODS.tools.flat_bg(4)
+pseudocount = 0.0001
+m1 = MOODS.parsers.pfm_to_log_odds("example-data/matrices/MA0001.pfm", bg, pseudocount)
+m2 = MOODS.parsers.adm_to_log_odds("example-data/matrices/E2F3.pfm", bg, pseudocount)
+```
+
+The PWMs will be returned as Python list of lists that you can pass directly to other MOODS functions. If something goes wrong, an empty list will be returned.
+
+Note that you need to specify the background distribution and pseudo-counts used in the log-odds conversion; if you have no specific requirements, the values above are a good starting point. 
+
+If your matrix files are already in PWM format, use `MOODS.parsers.pfm(filename)`, `MOODS.parsers.adm_1o_terms(filename)` and `MOODS.parsers.adm_0o_terms(filename)`. 
+
+**Sequences.** MOODS does not currently have dedicated parsers for sequences, as reading the sequences is generally more convenient to do in Python instead of C++. All MOODS functions accept input sequences as Python strings.
+
+The following snippets can be useful for reading sequences. For plain text files, use:
+
+```python
+with open(filename, "r") as f:    
+    seq = "".join([line.strip() for line in f])    
+```
+
+For reading fasta files, you can construct an iterator that will yield (header, sequence) pairs:
+
+```python
+from itertools import groupby
+
+def iter_fasta(filename):
+    with open(filename, "r") as f:
+        iterator = groupby(f, lambda line: line[0] == ">")
+        for is_header, group in iterator:
+            if is_header:
+                header = group.next()[1:].strip()
+            else: 
+                yield header, "".join(s.strip() for s in group)
+
+# call iter_fasta:
+for header, seq in iter_fasta(filename):
+    # do stuff with sequences:
+    print header, len(seq)
+    
+```
