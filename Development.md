@@ -25,6 +25,5 @@ python setup.py build_ext --inplace
 
 As the MOODS-python interfaces are built with [Swig](http://www.swig.org), it is in principle fairly straightforward to convert MOODS to other scripting languages, though in practice it may require some non-trivial effort. If you are interested in contributing interfaces in other languages than Python, feel free to get in touch!
 
-In case you are wondering what happened to the Perl interfaces that used to exist in MOODS 1.0, there's [this Swig issue](https://github.com/swig/swig/issues/566) .
-
+In case you are wondering what happened to the Perl interfaces that used to exist in MOODS 1.0, there's [this Swig issue](https://github.com/swig/swig/issues/566) that is making this something of a pain (in addition to the fact that no-one with any Perl experience is currently working on MOODS).
 
