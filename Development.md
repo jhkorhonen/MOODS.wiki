@@ -1,6 +1,6 @@
 ## Building MOODS from git
 
-For building MOODS-python directly from the git repository, you will have to make a link to `core/` under `python` (`core/` is shared by all (hypothetical) scripting language interfaces, so we don't keep it under `python/`):
+For building MOODS-python directly from the git repository, you will have to link `core/` under `python` (`core/` is shared by all (hypothetical) scripting language interfaces, so we don't keep it under `python/`):
 
 ```sh
 cd python/
