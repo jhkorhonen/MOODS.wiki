@@ -5,7 +5,7 @@ Start by downloading and extracting the tar archive as usual:
     tar xzvf MOODS-python-[version].tar.gz
     cd MOODS-python-[version]/
 
-Next, you'll need to compile the C++ extensions. You'll need a fairly recent C++ compiler, as the C++ parts use C++11 features, so make sure your compiler is new enough (tested on Linux with gcc 4.6.4 and on Max OS X with Clang 7.0.0).
+Next, you'll need to compile the C++ extensions. You'll need a fairly recent C++ compiler, as the C++ parts use C++11 features, so make sure your compiler is new enough (tested on Linux with g++ 5.4.0 and on Max OS X with Clang/Apple LLVM 8.0.0).
 
 ### Option 1: Compile in place
 
