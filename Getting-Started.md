@@ -159,7 +159,7 @@ for rs in results:
 ```python
 scanner = MOODS.scan.Scanner(7)
 scanner.set_motifs(matrices, bg, thresholds, )
-results = scanner.scan_dna(seq)
+results = scanner.scan(seq)
 
 for rs in results:
     for r in rs:
