@@ -1,6 +1,6 @@
 ## Sequence formats
 
-For sequence, MOODS generally expects sequences consisting of characters `aAcCgGtT`. Linebreaks and whitespace at the beginning and end of the lines are ignored, other characters are treated as positions where no matches can occur.
+For sequence, MOODS generally expects sequences consisting of characters `ACGTacgt`. Linebreaks and whitespace at the beginning and end of the lines are ignored, other characters are treated as positions where no matches can occur.
 
 If the the command-line tool encounters IUPAC nucleotide codes corresponding to multiple nucleotides (other than `N`), it will do matching for all possible interpretations of the code. Output indicates which interpretations are matching.
 
