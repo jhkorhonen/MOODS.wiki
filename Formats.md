@@ -83,3 +83,23 @@ Similarly, 16-row additive scoring matrices (with scores corresponding to all pa
      -2.1427   -3.0891   -3.0901   -3.6596   -1.9071    0.1928   -0.7481
      -2.1427   -1.8808   -2.1825    1.3587    1.2525   -1.0161    0.7157
       2.1812    1.2902    1.3097   -2.8573   -1.5706    0.4776   -0.3247
+
+
+## Output format
+
+The output of the MOODS command-line tool looks like this:
+
+    ...
+    seq1,MA0012.pfm,8429,+,8.20860460572,TAAACAAAAYA,TAAACAAAATA
+    seq1,MA0012.pfm,8712,-,9.41161988415,CTTTTTGTTTA,
+    seq1,MA0012.pfm,11573,-,8.43141521909,CAATTTGTTTA,
+    ...
+
+Each output line corresponds to a single match. The fields, separated by `,` (or by separator specified with `--sep`), are the following:
+1. Name of the sequence (file name or FASTA header).
+1. Name of the motif file.
+1. Hit position. First position of the sequence is 0; the end position of the match is hit position + length of the motif.
+1. `+` indicates normal match, `-` indicates reverse complement match. Note that in the latter case, the match position is still reported in terms of the original sequence.
+1. Hit score.
+1. The matching part of the sequence in the original input. In particular, this is *not* reverse complemented even for `-` matches, i.e. this is always a substring of the original sequence.
+1. Matching sequence with ambiguous IUPAC symbols replaced with the interpretations yielding the current match. Omitted for matches without ambiguous IUPAC symbols.
