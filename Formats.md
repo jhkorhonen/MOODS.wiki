@@ -16,16 +16,16 @@ The command-line tool can also parse single and multi-sequence FASTA files. The 
 
 ### PWMs and score matrices
 
-For standard PWMs represented as count or frequency matrices, MOODS uses the JASPAR raw position frequency matrix (`.pfm`) format. A `.pfm` file consist of four rows, specifying the counts or frequencies for nucleotides A, C, G and T, respectively:
+For standard count or frequency matrices, MOODS uses the JASPAR raw position frequency matrix (`.pfm`) format. A `.pfm` file consist of four rows, specifying the counts or frequencies for nucleotides A, C, G and T, respectively:
 
     10.00  12.00   4.00   1.00   2.00   2.00   0.00   0.00   0.00   8.00  13.00
      2.00   2.00   7.00   1.00   0.00   8.00   0.00   0.00   1.00   2.00   2.00
      3.00   1.00   1.00   0.00  23.00   0.00  26.00  26.00   0.00   0.00   4.00
     11.00  11.00  14.00  24.00   1.00  16.00   0.00   0.00  25.00  16.00   7.00
 
-In the command line tool, PWM input files are specified with parameter `-m`: `python moods_dna.py -m [filenames]`. MOODS will automatically convert PWMs to log-likehood scoring matrices. The parameters `--ps`, `--log-base` and `--lo-bg` can be used to fine-tune the log-likehood transformation.
+In the command line tool, count/frequency matrix input files are specified with parameter `-m`: `python moods_dna.py -m [filenames]`. MOODS will automatically convert these to PWMs using log-likehood scores. The parameters `--ps`, `--log-base` and `--lo-bg` can be used to fine-tune the transformation.
 
-Alternatively, arbitrary additive scoring matrices can be given as input with the parameter `-S`. These should follow the same format as PWMs:
+Alternatively, PWMs and other additive scoring matrices can be given as input with the parameter `-S`. These should follow the same format:
 
      0.4306    0.6129   -0.4853   -1.8697   -1.1778   -1.1778   -7.8637   -7.8637   -7.8637    0.2076    0.6930
     -1.1778   -1.1778    0.0741   -1.8697   -7.8637    0.2076   -7.8637   -7.8637   -1.8697   -1.1778   -1.1778
