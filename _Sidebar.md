@@ -1,6 +1,7 @@
 * [Home](https://github.com/jhkorhonen/MOODS/wiki)  
   * [Installation](https://github.com/jhkorhonen/MOODS/wiki/Installation)  
-  * [Getting started](https://github.com/jhkorhonen/MOODS/wiki/Getting-Started)  
+  * [Getting started](https://github.com/jhkorhonen/MOODS/wiki/Getting-Started)
+  * [File formats](https://github.com/jhkorhonen/MOODS/wiki/Formats)   
   * [Development](https://github.com/jhkorhonen/MOODS/wiki/Development)  
 
 --
