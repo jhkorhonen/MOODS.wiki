@@ -23,7 +23,7 @@ For standard count or frequency matrices, MOODS uses the JASPAR raw position fre
      3.00   1.00   1.00   0.00  23.00   0.00  26.00  26.00   0.00   0.00   4.00
     11.00  11.00  14.00  24.00   1.00  16.00   0.00   0.00  25.00  16.00   7.00
 
-In the command line tool, count/frequency matrix input files are specified with parameter `-m`: `python moods_dna.py -m [filenames]`. MOODS will automatically convert these to PWMs using log-likehood scores. The parameters `--ps`, `--log-base` and `--lo-bg` can be used to fine-tune the transformation.
+In the command line tool, count/frequency matrix input files are specified with parameter `-m`: `python moods_dna.py -m [filenames]`. MOODS will automatically convert these to PWMs using log-likehood scores. The parameters `--ps`, `--log-base` and `--lo-bg` can be used to fine-tune the transformation; see the [brief theoretical introduction](https://github.com/jhkorhonen/MOODS/wiki/Brief-theoretical-introduction) for details on the default log-likelihood computation.
 
 Alternatively, PWMs and other additive scoring matrices can be given as input with the parameter `-S`. These should follow the same format:
 
