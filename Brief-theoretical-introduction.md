@@ -17,7 +17,7 @@ By default, MOODS converts count/frequency matrices to PWMs using log-likelihood
 
 ![eq1]
 
-where _P_ is the pseudocount value (default 0.01 in `moods_dna.py').
+where _P_ is the pseudocount value (default 0.01 in `moods_dna.py`).
     
 The frequencies are then used to compute the PWM _L_ as 
 
