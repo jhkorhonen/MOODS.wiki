@@ -13,47 +13,43 @@ MOODS by default can read matrix files in JASPAR count format (.pfm).
     
 ## Log-odds scoring
     
-By default, MOODS converts count/frequency matrices to PWMs using log-likelihood scoring that defines a score against a DNA sequence; this is then used to identify putative sites matching the motif described by the matrix. Specifically, given a 4 x _m_ count matrix _M_ and a background probability π[_a_] for each nucleotide _a_, the counts are transformed to frequencies, possibly with added pseudocounts to smooth the distribution and to account for missing data, as
+By default, MOODS converts count/frequency matrices to PWMs using log-likelihood scoring that defines a score against a DNA sequence; this is then used to identify putative sites matching the motif described by the matrix. Specifically, given a 4 x _m_ count/frequency matrix _M_ and a background probability π[_a_] for each nucleotide _a_, the pseudocounts are added to the matrix and the values are normalised:
 
-![f2]
+![eq1]
 
-where _P_ is the pseudocount value.
+where _P_ is the pseudocount value (default 0.01 in `moods_dna.py').
     
-    <p>The frequencies are then used to compute the <em>log-odds matrix</em> $L$ as 
-    $$L[a, i] = \log\frac{f[a,i]}{\pi[a]}\,.$$
-    For any length $m$ sequence $u$, the log-odds matrix $L$ defines a match score $W_L$ as 
-    $$ W_L(u) = \sum_{i = 1}^m L[a,i] = \sum_{i = 1}^m \log\frac{f[a,i]}{\pi[a]}\,.$$
-    Intuitively, this score compares the probability that the model specified by the original frequency matrix $f$ generated the sequence $u$ versus the probability that the background model $\pi$ generated $u$.
-    </p>
-    
-    <h3>Finding score matrix matches</h3>
-    
-    <p>Given a scoring matrix $L$, obtained either using log-odds scoring as above or using some other scoring model, and a sequence $s = s_1 s_2 \dotsc s_n$, the specific task we consider is finding sequence positions $i$ such that the score given by the matrix exceeds some given threshold $T$, that is,
-    $$ W_L(s_j s_{j+1} \dotsc s_{j+i-1}) = \sum_{i = 1}^m L[s_{j+i},j] \ge T\,.$$
-    The idea is that these matches should correspond e.g. to putative transcription factor binding sites for the factor described by the original count matrix.
-    </p>
-    
-    <p>The exact choice of the threshold $T$ obviously greatly affects the results. There are a couple of options for choosing the threshold; by default, MOODS assume that the threshold is given by a $p$-value $x$, and the actual threshold $T$ is chosen so that the probability that the background distribution $\pi$ generates a sequence $u$ of length $m$ with score $W_L(u) \ge T$ is $p$. Alternatively, the score threshold can be set heuristically to some suitable value.</p>
-    
-    <h3>MOODS workflow overview</h3>
-    
-    <p>When called with default settings, MOODS performs the following steps; the model parameters can be changed as desired, as can be the entire scoring model.</p>
-    
-    <div style="background-color:#EAEAEA;padding:1em;border-left:5px solid gray">
-    <p><strong>Input:</strong> A DNA sequence $s$, count matrices $M_1, M_2, \dotsc, M_k$ and $p$-values $x_1, x_2, \dotsc, x_k$.</p>
-    
-    <ol>
-        <li style="margin: 0.2em 0;">Estimate the background distribution $\pi$ from the sequence (pseudocount $P = 1$ is added to all counts).</li>
-        <li style="margin: 0.2em 0;">Transform each count matrix $M_i$ to log-odds scoring matrix $L_i$ using scoring model described above (with pseudocount multiplier $P = 1$.)</li>
-        <li style="margin: 0.2em 0;">For each matrix $L_i$, compute the threshold $T_i$ corresponding to the $p$-value $x_i$.</li>
-        <li style="margin: 0.2em 0;">For each matrix $L_i$, find sequence positions $j$ such that $ W_{L_i}(s_j s_{j+1} \dotsc s_{j+i-1}) \ge T_i\,.$ </li>
-    </ol>
-</div>
-    
-    <p>In particular, Step 4 is performed simultaneously for all matrices using high-performance string matching algorithms, meaning that MOODS scales well even with hundreds of matrices and chromosome-sized sequences; see <a href="http://cs.helsinki.fi/u/prastas/pdf/BIRD-fullC.pdf">Pizzi et al. (2011)</a> for details on the algoritmic side.</p>
+The frequencies are then used to compute the PWM _L_ as 
 
+![eq2]
 
+For any length _m_ sequence _u_, the PWM _L_ defines a match score as 
 
-[f1]: https://chart.googleapis.com/chart?cht=tx&chl=\begin{array}{l}\text{A}\\\text{C}\\\text{G }\\\text{T}\end{array}\left[\begin{array}{rrrrrrrrrr}0&3&79&40&66&48&65&11 & 65 &  0 \\ 94 & 75 &  4 &  3 &  1 &  2 &  5 &  2 &  3 &  3 \\ 1 &  0 &  3 &  4 &  1 &  0 &  5 &  3 & 28 & 88 \\ 2 & 19 & 11 & 50 & 29 & 47 & 22 & 81 &  1 &  6 \end{array}\right]
+![eq3]
 
-[f2]: https://chart.googleapis.com/chart?cht=tx&chl=f[a,i]=\frac{M[a,i]%2BP\cdot\pi[a]}{\sum_{a}\bigl(M[a,i]%2B\pi[a]\bigr)}
+Intuitively, this score compares the probability that the model specified by the original frequency matrix _f_ generated the sequence _u_ versus the probability that the background model π generated _u_.
+    
+## Finding PWM matches
+    
+Given a PWM _L_,  and a sequence ![eq4], the specific task we consider is finding sequence positions _i_ such that the score given by the matrix exceeds some given threshold _T_, that is,
+
+![eq5]
+
+The idea is that these matches should correspond e.g. to putative transcription factor binding sites for the factor described by the original count matrix.
+    
+The exact choice of the threshold _T_ obviously greatly affects the results. There are a couple of options for choosing the threshold; by default, MOODS assume that the threshold is given by a _p_-value _x_, and the actual threshold _T_ is chosen so that the probability that the background distribution π generates a sequence _u_ of length _m_ with score ![eq6] is _p_. Alternatively, the score threshold can be set heuristically to some suitable value.
+
+## References
+
+For more discussion, see e.g.
+* https://en.wikipedia.org/wiki/Position_weight_matrix
+* https://en.wikipedia.org/wiki/Additive_smoothing
+* C. Pizzi, P. Rastas and E. Ukkonen: <a href="http://dx.doi.org/10.1109/TCBB.2009.35">Finding Significant Matches of Position Weight Matrices in Linear Time</a>. _IEEE/ACM Transactions on Computational Biology and Bioinformatics_. (2011)
+* J.H. Korhonen, K. Palin, J. Taipale and E. Ukkonen: <a href="http://dx.doi.org/10.1093/bioinformatics/btw683">Fast motif matching revisited: high-order PWMs, SNPs and indels</a>. _Bioinformatics_. (2016)
+
+[eq1]: https://chart.googleapis.com/chart?cht=tx&chl=f[a,i]=\frac{M[a,i]%2BP\cdot\pi[a]}{\sum_{a}\bigl(M[a,i]%2B\pi[a]\bigr)},
+[eq2]: https://chart.googleapis.com/chart?cht=tx&chl=L[a,i]=\log\frac{f[a,i]}{\pi[a]}.
+[eq3]: https://chart.googleapis.com/chart?cht=tx&chl=W_L(u)=\bigsum_{i=1}^{m}L[a,i]=\bigsum_{i=1}^{m}\log\frac{f[a,i]}{\pi[a]}
+[eq4]: https://chart.googleapis.com/chart?cht=tx&chl=s={s_1}{s_2}\ldots{s_n}
+[eq5]: https://chart.googleapis.com/chart?cht=tx&chl=W_L(s_{j}s_{j%2B1}\ldots{s_{j%2Bi-1}})=\bigsum_{i=1}^{m}L[s_{j%2Bi},j]\ge{T}.
+[eq6]: https://chart.googleapis.com/chart?cht=tx&chl={W_L}(u)\ge{T}
