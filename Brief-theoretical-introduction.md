@@ -2,31 +2,22 @@
 
 Position weight matrices (PWMs), also known position specific scoring matrices (PSSM) or weighted patterns, are a simple yet powerful model for sequence signals used in bioinformatics. They can be, for example, used to model <a href="http://en.wikipedia.org/wiki/Transcription_factor_binding_site">transcription factor binding sites</a> in DNA or other binding sites.
 
-PWMs are obtained usually from empirically observed instances of binding sites by counting occurrences of symbols in different positions, represented as count or frequency matrices. For example, a count matrix could look like this (example from <a href="http://jaspar.genereg.net/">JASPAR database</a>):
+PWMs are obtained usually from empirically observed instances of binding sites by counting occurrences of symbols in different positions, represented as count or frequency matrices. For example, a count matrix could look like this (example from <a href="http://jaspar.genereg.net/">JASPAR database</a>), where each four rows specifies the counts or frequencies for nucleotides A, C, G and T, respectively:
 
-![f1]
-    $$
-    \begin{array}{l}
-    \text{ A } \\ \text{ C } \\ \text{ G } \\ \text{ T }
-    \end{array}
-    \left[\begin{array}{rrrrrrrrrr}
-     0 &  3 & 79 & 40 & 66 & 48 & 65 & 11 & 65 &  0 \\
-    94 & 75 &  4 &  3 &  1 &  2 &  5 &  2 &  3 &  3 \\
-     1 &  0 &  3 &  4 &  1 &  0 &  5 &  3 & 28 & 88 \\
-     2 & 19 & 11 & 50 & 29 & 47 & 22 & 81 &  1 &  6
-    \end{array}\right]
-    $$
+    10.00  12.00   4.00   1.00   2.00   2.00   0.00   0.00   0.00   8.00  13.00
+     2.00   2.00   7.00   1.00   0.00   8.00   0.00   0.00   1.00   2.00   2.00
+     3.00   1.00   1.00   0.00  23.00   0.00  26.00  26.00   0.00   0.00   4.00
+    11.00  11.00  14.00  24.00   1.00  16.00   0.00   0.00  25.00  16.00   7.00
+
+MOODS by default can read matrix files in JASPAR count format (.pfm).
     
-    <p>MOODS by default can read matrix files in JASPAR count format (.pfm).</p>
+## Log-odds scoring
     
-    <h3>Log-odds scoring</h3>
-    
-    <p>By default, MOODS converts count matrices to <em>log-odds scoring matrices</em> that define a score against a DNA sequence; this is then used to identify putative sites matching the motif described by the matrix. Specifically, given $4 \times m$ count matrix $M$ and a background probability $\pi[a]$ for each nucleotide $a$, the counts are transformed to frequencies, possibly with added pseudocounts to smooth the distribution and to account for missing data, as
+By default, MOODS converts count/frequency matrices to PWMs using log-likelihood scoring that defines a score against a DNA sequence; this is then used to identify putative sites matching the motif described by the matrix. Specifically, given a 4 x _m_ count matrix _M_ and a background probability π[_a_] for each nucleotide _a_, the counts are transformed to frequencies, possibly with added pseudocounts to smooth the distribution and to account for missing data, as
 
 ![f2]
-    $$f[a, i] = \frac{M[a,i] + P \cdot \pi[a]}{\sum_{a}\bigl( M[a,i] + P \cdot \pi[a]\bigr)}\,,$$
-    where $P$ is the multiplier for the pseudocounts (by default $P = 1$ in MOODS).
-    </p>
+
+where _P_ is the pseudocount value.
     
     <p>The frequencies are then used to compute the <em>log-odds matrix</em> $L$ as 
     $$L[a, i] = \log\frac{f[a,i]}{\pi[a]}\,.$$
@@ -62,5 +53,7 @@ PWMs are obtained usually from empirically observed instances of binding sites b
     <p>In particular, Step 4 is performed simultaneously for all matrices using high-performance string matching algorithms, meaning that MOODS scales well even with hundreds of matrices and chromosome-sized sequences; see <a href="http://cs.helsinki.fi/u/prastas/pdf/BIRD-fullC.pdf">Pizzi et al. (2011)</a> for details on the algoritmic side.</p>
 
 
-[f1]: http://chart.apis.google.com/chart?cht=tx&chl=\begin{array}{l} \text{ A } \\ \text{ C } \\ \text{ G } \\ \text{ T } \end{array} \left[\begin{array}{rrrrrrrrrr} 0 &  3 & 79 & 40 & 66 & 48 & 65 & 11 & 65 &  0 \\ 94 & 75 &  4 &  3 &  1 &  2 &  5 &  2 &  3 &  3 \\ 1 &  0 &  3 &  4 &  1 &  0 &  5 &  3 & 28 & 88 \\ 2 & 19 & 11 & 50 & 29 & 47 & 22 & 81 &  1 &  6 \end{array}\right]
+
+[f1]: https://chart.googleapis.com/chart?cht=tx&chl=\begin{array}{l}\text{A}\\\text{C}\\\text{G }\\\text{T}\end{array}\left[\begin{array}{rrrrrrrrrr}0&3&79&40&66&48&65&11 & 65 &  0 \\ 94 & 75 &  4 &  3 &  1 &  2 &  5 &  2 &  3 &  3 \\ 1 &  0 &  3 &  4 &  1 &  0 &  5 &  3 & 28 & 88 \\ 2 & 19 & 11 & 50 & 29 & 47 & 22 & 81 &  1 &  6 \end{array}\right]
+
 [f2]: https://chart.googleapis.com/chart?cht=tx&chl=f[a,i]=\frac{M[a,i]%2BP\cdot\pi[a]}{\sum_{a}\bigl(M[a,i]%2B\pi[a]\bigr)}
