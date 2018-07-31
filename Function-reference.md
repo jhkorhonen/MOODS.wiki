@@ -45,9 +45,24 @@ MOODS.tools.log_odds(matrix, low_order_terms, background, pseudocount, alphabet_
 
 ```
 
-### MOODS.parsers
+## MOODS.parsers
 
-Basic parsers for reading `.pfm` and `.adm` files.
+Basic parsers for reading `.pfm` and `.adm` files. See [[file formats|Formats]]. The parsers either return the matrix as it is, or converted to log-likelihood scores.
+
+### Standard PWMs
+
+```python
+MOODS.parsers.pfm(filename)
+MOODS.parsers.pfm_to_log_odds(filename, background, pseudocount[, log_base])
+```
+   
+### First-order PWMs
+```python
+MOODS.parsers.adm_to_log_odds(filename, background, pseudocount, alphabet_size, [, log_base])
+MOODS.parsers.adm_1o_terms(filename, alphabet_size=4)
+MOODS.parsers.adm_0o_terms(filename, alphabet_size=4)
+```
+
 
 ### MOODS.scan
 
@@ -59,6 +74,8 @@ Actual scanning.
 The C++ implementations of the functions for calling them directly from C++. The headers can be found in `moods_tools.h`, `moods_parsers.h` and `moods_scan.h`.
 
 The function declarations can be found below for reference. Functionality is identical to the Python versions.
+
+### moods_tools.h
 
 ```c++
     // background functions
@@ -92,4 +109,16 @@ The function declarations can be found below for reference. Functionality is ide
     score_matrix log_odds(const score_matrix &mat, const std::vector<std::vector<double> >& low_order_terms,
                           const std::vector<double> &bg, const double ps, const size_t a, const double log_base);
 
+```
+
+### moods_parsers.h
+
+```c++
+    score_matrix pfm(const std::string& filename);
+    score_matrix pfm_to_log_odds(const std::string& filename, const std::vector<double> &bg, const double pseudocount, const double log_base = -1);
+    
+    score_matrix adm_1o_terms(const std::string& filename, const size_t a = 4);
+    score_matrix adm_0o_terms(const std::string& filename, const size_t a = 4);
+    
+    score_matrix adm_to_log_odds(const std::string& filename, const std::vector<double> &bg, const double pseudocount, const size_t a = 4, const double log_base = -1);
 ```
