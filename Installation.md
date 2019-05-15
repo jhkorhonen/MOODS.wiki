@@ -39,5 +39,5 @@ For global install, assuming you have sudo rights, use:
 Again, test the install by running the `moods_dna.py` script:
 
     cd scripts/
-    python moods_dna.py -m example-data/matrices/*.{pfm,adm} -s example-data/seq/chr1-5k-55k.fa -p 0.0001
-    python moods_dna.py --help
+    python moods-dna.py -m example-data/matrices/*.{pfm,adm} -s example-data/seq/chr1-5k-55k.fa -p 0.0001
+    python moods-dna.py --help
