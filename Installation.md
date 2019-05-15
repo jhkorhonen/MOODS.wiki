@@ -20,8 +20,8 @@ This builds the MOODS extensions and puts everything necessary under the `MOODS/
  
 You can then test the functionality by running the `moods_dna.py` script with the example data:
 
-    python moods_dna.py -m example-data/matrices/*.{pfm,adm} -s example-data/seq/chr1-5k-55k.fa -p 0.0001
-    python moods_dna.py --help
+    python moods-dna.py -m example-data/matrices/*.{pfm,adm} -s example-data/seq/chr1-5k-55k.fa -p 0.0001
+    python moods-dna.py --help
 
 
 ### Option 2: Install the Python module
