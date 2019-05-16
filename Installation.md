@@ -1,16 +1,30 @@
 # Python installation
 
+You can install MOODS from PyPi using `pip`, or alternatively by compiling it directly from the source package if, for example, you don't have your pip configured or you just want a quick throwaway install.
+
+ * [Installing from PyPi](https://github.com/jhkorhonen/MOODS/wiki/Installation/_edit#install-from-pypi) 
+ * [Installing from Source](https://github.com/jhkorhonen/MOODS/wiki/Installation/_edit#install-from-source)
+
+
+
 ## Install from PyPi
 
 The quickest way to install MOODS is using pip:
 
-(a) Install the module to your local Python library path:
+### Option 1: Install to user directory
+
+Install the module to your local Python library path:
 
     pip install --user MOODS-python
 
-(b) Install the module for all users:
+### Option 2: Install to user directory
+
+Install the module for all users:
 
     sudo pip install MOODS-python
+
+
+### Testing
 
 Installing the MOODS package from PyPi installs the `moods-dna.py` script to
 your Python executable directory. Test it by running:
@@ -53,7 +67,9 @@ You can then test the functionality by running the `moods_dna.py` script with th
 
 ### Option 2: Install the Python module
 
-For large-scale usage, you'll possibly want to install MOODS to Python library path. To install MOODS locally to your own home directory, run:
+For large-scale usage, you'll possibly want to install MOODS to Python library path. It's probably better to do this using `pip`, but if you really want to do this from the source distribution, you can of course do this.
+
+To install MOODS locally to your own home directory, run:
 
     python setup.py install --user
 
