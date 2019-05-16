@@ -1,5 +1,32 @@
 # Python installation
 
+## Install from PyPi
+
+The quickest way to install MOODS is using pip:
+
+(a) Install the module to your local Python library path:
+
+    pip install --user MOODS-python
+
+(b) Install the module for all users:
+
+    sudo pip install MOODS-python
+
+Installing the MOODS package from PyPi installs the `moods-dna.py` script to
+your Python executable directory. Test it by running:
+
+    moods-dna.py --help
+
+(Note that this assumes that the appropriate Python executable directory is in
+your path. For example, if you install the package with --user, you can do this
+with
+
+    PATH="$PATH:`python -m site --user-base`/bin"
+
+if it doesn't work otherwise.)
+
+## Install from Source
+
 Start by downloading and extracting the tar archive as usual:
 
     tar xzvf MOODS-python-[version].tar.gz
