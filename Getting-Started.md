@@ -1,5 +1,5 @@
 
-This document explains the basics of using MOODS in your own workflows. It covers both the MOODS command-line utility `moods_dna.py` and using the MOODS Python library.
+This document explains the basics of using MOODS in your own workflows. It covers both the MOODS command-line utility `moods-dna.py` and using the MOODS Python library.
 
  * [Getting started with the command-line tool](https://github.com/jhkorhonen/MOODS/wiki/Getting-Started#getting-started-with-the-command-line-tool)
  * [Getting started with Python libraries](https://github.com/jhkorhonen/MOODS/wiki/Getting-Started#getting-started-with-python-libraries)
@@ -8,7 +8,7 @@ This document explains the basics of using MOODS in your own workflows. It cover
 
 ## Getting started with the command-line tool
 
-MOODS 1.9.1 introduced a Python command-line script `moods_dna.py` for standalone PWM analysis using the MOODS algorithms. This section explains the basics of using `moods_dna.py`.
+MOODS 1.9.1 introduced a Python command-line script `moods-dna.py` for standalone PWM analysis using the MOODS algorithms. This section explains the basics of using `moods-dna.py`.
 
 ### Input formats
 
@@ -48,18 +48,18 @@ The MOODS standard expectation is that the given matrices are count or frequency
 
 ### Basic usage
 
-The basic usage pattern of `moods_dna.py` is the following:
+The basic usage pattern of `moods-dna.py` is the following:
 
-    python moods_dna.py -m example-data/matrices/*.{pfm,adm} -s example-data/seq/chr1-5k-55k.fa -p 0.0001
+    python moods-dna.py -m example-data/matrices/*.{pfm,adm} -s example-data/seq/chr1-5k-55k.fa -p 0.0001
 
 Here, `-m` specifies the count/frequency matrix files, `-s` specifies the sequence files and `-p` gives the _p_-value threshold for reporting matches. For matrix files already in PWM format, use `-S` instead of `-m`.
 
-Refer to `python moods_dna.py -h` for full list of options. However, one specific option you should be aware of is `--batch`. In case you have lots of short input sequences (either in separate files or in a single fasta file), using `--batch` will significantly speed up things, as preprocessing will only be done once, but _p_-value based threshold computation will then only be done once, which may cause variance in the number of hits produced between different sequences.
+Refer to `python moods-dna.py -h` for full list of options. However, one specific option you should be aware of is `--batch`. In case you have lots of short input sequences (either in separate files or in a single fasta file), using `--batch` will significantly speed up things, as preprocessing will only be done once, but _p_-value based threshold computation will then only be done once, which may cause variance in the number of hits produced between different sequences.
 
 
 ### Output format
 
-The output from `moods_dna.py` consists of lines looking like this:
+The output from `moods-dna.py` consists of lines looking like this:
 
     seq_1,MA0001.pfm,13329,+,5.23551915867,CCATAATTGC,
     seq_1,MA0001.pfm,15494,+,9.69547780506,CCATWTATAG,ccatTtatag
