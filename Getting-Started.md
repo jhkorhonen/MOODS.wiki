@@ -10,6 +10,8 @@ This document explains the basics of using MOODS in your own workflows. It cover
 
 MOODS 1.9.1 introduced a Python command-line script `moods-dna.py` for standalone PWM analysis using the MOODS algorithms. This section explains the basics of using `moods-dna.py`.
 
+You can find `moods-dna.py` from the `scripts/` directory if you downloaded the source package, or from your Python executable directory if you installed from PyPi. See [Installation](https://github.com/jhkorhonen/MOODS/wiki/Installation) for more details.
+
 ### Input formats
 
 **Matrices.** The matrices are expected in the JASPAR `.pfm` format or the `.adm` format for first-order models. A JASPAR `.pfm` file consist of four rows, specifying the counts or frequencies for nucleotides A, C, G and T, respectively:
