@@ -41,9 +41,13 @@ The exact choice of the threshold _T_ obviously greatly affects the results. The
 
 ## References
 
-For more discussion, see e.g.
+For more discussion and background, see e.g.
+
 * https://en.wikipedia.org/wiki/Position_weight_matrix
 * https://en.wikipedia.org/wiki/Additive_smoothing
+
+For more technical details, see the following articles.
+
 * C. Pizzi, P. Rastas and E. Ukkonen: <a href="http://dx.doi.org/10.1109/TCBB.2009.35">Finding Significant Matches of Position Weight Matrices in Linear Time</a>. _IEEE/ACM Transactions on Computational Biology and Bioinformatics_. (2011)
 * J.H. Korhonen, K. Palin, J. Taipale and E. Ukkonen: <a href="http://dx.doi.org/10.1093/bioinformatics/btw683">Fast motif matching revisited: high-order PWMs, SNPs and indels</a>. _Bioinformatics_. (2016)
 
