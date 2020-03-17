@@ -51,7 +51,7 @@ For more technical details, see the following articles.
 * C. Pizzi, P. Rastas and E. Ukkonen: <a href="http://dx.doi.org/10.1109/TCBB.2009.35">Finding Significant Matches of Position Weight Matrices in Linear Time</a>. _IEEE/ACM Transactions on Computational Biology and Bioinformatics_. (2011)
 * J.H. Korhonen, K. Palin, J. Taipale and E. Ukkonen: <a href="http://dx.doi.org/10.1093/bioinformatics/btw683">Fast motif matching revisited: high-order PWMs, SNPs and indels</a>. _Bioinformatics_. (2016)
 
-[eq1]: https://chart.googleapis.com/chart?cht=tx&chl=f[a,i]=\frac{M[a,i]%2BP\cdot\pi[a]}{\sum_{a}\bigl(M[a,i]%2B\pi[a]\bigr)},
+[eq1]: https://chart.googleapis.com/chart?cht=tx&chl=f[a,i]=\frac{M[a,i]%2BP\cdot\pi[a]}{\sum_{a}\bigl(M[a,i]%2BP\cdot\pi[a]\bigr)},
 [eq2]: https://chart.googleapis.com/chart?cht=tx&chl=L[a,i]=\log\frac{f[a,i]}{\pi[a]}.
 [eq3]: https://chart.googleapis.com/chart?cht=tx&chl=W_L(u)=\bigsum_{i=1}^{m}L[a,i]=\bigsum_{i=1}^{m}\log\frac{f[a,i]}{\pi[a]}
 [eq4]: https://chart.googleapis.com/chart?cht=tx&chl=s={s_1}{s_2}\ldots{s_n}
