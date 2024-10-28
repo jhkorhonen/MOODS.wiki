@@ -23,7 +23,7 @@ The frequencies are then used to compute the PWM $L$ as
 
 $$ L[a,i]=\log\frac{f[a,i]}{\pi[a]}. $$
 
-For any length $m$ sequence $u$, the PWM $L$ defines a match score as 
+For any sequence $u$ of length $m$, the PWM $L$ defines a match score as 
 
 $$ W_L(u)=\sum_{i=1}^{m}L[a,i]=\sum_{i=1}^{m}\log\frac{f[a,i]}{\pi[a]} $$
 
