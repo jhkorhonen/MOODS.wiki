@@ -15,7 +15,7 @@ MOODS by default can read matrix files in JASPAR count format (.pfm).
     
 By default, MOODS converts count/frequency matrices to PWMs using log-likelihood scoring that defines a score against a DNA sequence; this is then used to identify putative sites matching the motif described by the matrix. Specifically, given a $4 \times m$ count/frequency matrix $M$ and a background probability $\pi[a]$ for each nucleotide $a$, the pseudocounts are added to the matrix and the values are normalised:
 
-$$ f[a,i]=\frac{M[a,i]%2BP\cdot\pi[a]}{\sum_{a}\bigl(M[a,i]%2BP\cdot\pi[a]\bigr)}, $$
+$$ f[a,i]=\frac{M[a,i]+P\cdot\pi[a]}{\sum_{a}\big(M[a,i]+P\cdot\pi[a]\big)}, $$
 
 where $P$ is the pseudocount value (default 0.01 in `moods_dna.py`).
     
@@ -25,7 +25,7 @@ $$ L[a,i]=\log\frac{f[a,i]}{\pi[a]}. $$
 
 For any length-$m$ sequence $u$, the PWM $L$ defines a match score as 
 
-$$ W_L(u)=\bigsum_{i=1}^{m}L[a,i]=\bigsum_{i=1}^{m}\log\frac{f[a,i]}{\pi[a]} $$
+$$ W_L(u)=\sum_{i=1}^{m}L[a,i]=\sum_{i=1}^{m}\log\frac{f[a,i]}{\pi[a]} $$
 
 Intuitively, this score compares the probability that the model specified by the original frequency matrix $f$ generated the sequence $u$ versus the probability that the background model $\pi$ generated $u$.
     
@@ -33,7 +33,7 @@ Intuitively, this score compares the probability that the model specified by the
     
 Given a PWM $L$,  and a sequence $s={s_1}{s_2}\ldots{s_n}$, the specific task we consider is finding sequence positions $i$ such that the score given by the matrix exceeds some given threshold $T$, that is,
 
-$$ W_L(s_{j}s_{j%2B1}\ldots{s_{j%2Bi-1}})=\bigsum_{i=1}^{m}L[s_{j%2Bi},j]\ge{T}. $$
+$$ W_L(s_{j}s_{j+1}\ldots{s_{j+i-1}})=\sum_{i=1}^{m}L[s_{j+i},j]\ge{T}. $$
 
 The idea is that these matches should correspond e.g. to putative transcription factor binding sites for the factor described by the original count matrix.
     
