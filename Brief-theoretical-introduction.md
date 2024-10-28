@@ -23,7 +23,7 @@ The frequencies are then used to compute the PWM $L$ as
 
 $$ L[a,i]=\log\frac{f[a,i]}{\pi[a]}. $$
 
-For any length-$m$ sequence $u$, the PWM $L$ defines a match score as 
+For any length $m$ sequence $u$, the PWM $L$ defines a match score as 
 
 $$ W_L(u)=\sum_{i=1}^{m}L[a,i]=\sum_{i=1}^{m}\log\frac{f[a,i]}{\pi[a]} $$
 
@@ -31,7 +31,7 @@ Intuitively, this score compares the probability that the model specified by the
     
 ## Finding PWM matches
     
-Given a PWM $L$,  and a sequence $s={s_1}{s_2}\ldots{s_n}$, the specific task we consider is finding sequence positions $i$ such that the score given by the matrix exceeds some given threshold $T$, that is,
+Given a PWM $L$,  and a sequence $s=s_1 s_2 \ldots s_n$, the specific task we consider is finding sequence positions $i$ such that the score given by the matrix exceeds some given threshold $T$, that is,
 
 $$ W_L(s_{j}s_{j+1}\ldots{s_{j+i-1}})=\sum_{i=1}^{m}L[s_{j+i},j]\ge{T}. $$
 
